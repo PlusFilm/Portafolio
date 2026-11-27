@@ -3,1803 +3,408 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portafolio Interactivo | Director Visual & Creador de Contenido</title>
-  
-  <!-- Fuentes de alto impacto editorial -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS -->
+  <title>PLUSFILM — Dirección Creativa, Audiovisual &amp; Marketing</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Three.js (CDN confiable) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            turquoise: {
-              950: '#010809',
-              900: '#041f24',
-              800: '#063940',
-              600: '#009688',
-              500: '#00b8a9',
-              400: '#00f0d6',
-              300: '#5efce8',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-void: #010809;
-      --turquoise-glow: rgba(0, 240, 214, 0.35);
-      --turquoise-border: rgba(0, 240, 214, 0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      background-color: var(--bg-void);
-      color: #ffffff;
       font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      margin: 0;
+      background-color: #080a0c;
+      color: #f3f4f6;
     }
-
-    /* Fondo atmosférico turquesa eléctrico volumétrico */
-    .turquoise-radial-bg {
-      background:
-        radial-gradient(circle at 75% 20%, rgba(0, 240, 214, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 15% 65%, rgba(0, 184, 169, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 85% 85%, rgba(6, 57, 64, 0.28) 0%, transparent 48%),
-        #010809;
+    .accent-text {
+      color: #00f0d6;
     }
-
-    /* Botón estilo píldora ("MAKE YOUR MOVE ->") */
-    .pill-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 1.4rem;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      background: rgba(1, 12, 14, 0.55);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      font-size: 0.875rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
+    .accent-bg {
+      background-color: #00f0d6;
+      color: #080a0c;
     }
-
-    .pill-cta:hover {
+    .accent-border:hover {
       border-color: #00f0d6;
-      background: rgba(0, 240, 214, 0.18);
-      box-shadow: 0 0 28px rgba(0, 240, 214, 0.45), inset 0 0 12px rgba(0, 240, 214, 0.25);
-      transform: translateY(-1px);
-    }
-
-    .pill-cta svg {
-      transition: transform 0.3s ease;
-    }
-
-    .pill-cta:hover svg {
-      transform: translateX(4px);
-    }
-
-    /* Glassmorphism oscuro con borde iluminado en turquesa */
-    .glass-card {
-      background: linear-gradient(145deg, rgba(6, 36, 40, 0.72) 0%, rgba(1, 10, 12, 0.94) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px);
-      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .glass-card:hover {
-      border-color: rgba(0, 240, 214, 0.65);
-      box-shadow: 0 20px 50px -15px rgba(0, 240, 214, 0.3), 0 0 24px rgba(0, 240, 214, 0.16);
-      transform: translateY(-6px);
-    }
-
-    /* Estilos para Modo Edición */
-    body.edit-mode [data-editable] {
-      outline: 1px dashed rgba(94, 252, 232, 0.6);
-      outline-offset: 4px;
-      border-radius: 4px;
-      cursor: text;
-      transition: outline-color 0.2s, background-color 0.2s;
-    }
-
-    body.edit-mode [data-editable]:hover,
-    body.edit-mode [data-editable]:focus {
-      outline: 1px solid #00f0d6;
-      background-color: rgba(0, 240, 214, 0.12);
-    }
-
-    /* Ruido sutil cinematográfico */
-    .film-grain {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    /* Scrollbar personalizado */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #010809;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #063940;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #00f0d6;
-    }
-
-    /* Utilidad de línea recortada */
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
   </style>
 </head>
-<body class="turquoise-radial-bg antialiased selection:bg-[#00b8a9] selection:text-[#010809]">
+<body class="antialiased selection:bg-[#00f0d6] selection:text-[#080a0c]">
 
-  <!-- Textura de grano cinematográfico -->
-  <div class="film-grain"></div>
-
-  <!-- BARRA FLOTANTE DE CONTROL CMS (MODO EDICIÓN) -->
-  <div id="cmsToolbar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-4xl rounded-full border border-[#00f0d6]/40 bg-[#010a0c]/90 backdrop-blur-xl px-4 py-2.5 shadow-[0_0_35px_rgba(0,240,214,0.3)] flex flex-wrap items-center justify-between gap-2 transition-all duration-300">
-    <div class="flex items-center gap-2.5">
-      <span id="editStatusDot" class="w-2.5 h-2.5 rounded-full bg-neutral-500 transition-colors"></span>
-      <span class="text-xs font-medium tracking-wider uppercase text-neutral-300 hidden sm:inline">Estudio CMS:</span>
-      <button id="toggleEditBtn" onclick="toggleEditMode()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-white/10 hover:bg-[#00b8a9] hover:text-[#010809] text-white border border-white/15">
-        Activar Modo Edición
-      </button>
+  <!-- Navegación -->
+  <header class="sticky top-0 z-40 bg-[#080a0c]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="text-lg font-bold tracking-[0.2em] uppercase text-white">
+        PLUS<span class="accent-text">FILM</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest text-gray-400">
+        <a href="#portafolio" class="hover:text-[#00f0d6] transition-colors">Portafolio</a>
+        <a href="#filosofia" class="hover:text-[#00f0d6] transition-colors">Filosofía</a>
+        <a href="#contacto" class="hover:text-[#00f0d6] transition-colors">Contacto</a>
+      </nav>
+      <a href="#contacto" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded border border-[#00f0d6]/50 text-[#00f0d6] hover:bg-[#00f0d6] hover:text-[#080a0c] transition-colors">
+        Cotizar
+      </a>
     </div>
-
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <button onclick="openHeroFilmModal()" title="Personalizar fotogramas de la cinta 3D" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#063940]/80 hover:bg-[#00b8a9]/40 text-[#5efce8] border border-[#00f0d6]/30 transition flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
-        <span>Cinta 3D</span>
-      </button>
-
-      <button onclick="savePortfolioState(true)" title="Guardar cambios en el navegador" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-        <span class="hidden md:inline">Guardar</span>
-      </button>
-
-      <button onclick="exportStandaloneHTML()" title="Descargar página HTML con todos tus cambios" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#00f0d6] to-[#00b8a9] hover:from-[#5efce8] hover:to-[#00f0d6] text-[#010809] shadow-[0_0_15px_rgba(0,240,214,0.45)] transition flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        <span>Exportar HTML</span>
-      </button>
-
-      <button onclick="exportBackupJSON()" title="Descargar copia de seguridad de tus enlaces y videos (.json)" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#5efce8] border border-[#00f0d6]/30 transition hidden sm:flex items-center gap-1">
-        <span>Respaldo</span>
-      </button>
-
-      <button onclick="document.getElementById('importBackupInput').click()" title="Cargar copia de seguridad (.json)" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-neutral-300 transition hidden sm:flex items-center gap-1">
-        <span>Importar</span>
-      </button>
-      <input type="file" id="importBackupInput" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
-
-      <button onclick="askResetPortfolio()" title="Restaurar valores originales" class="p-1.5 rounded-full text-xs text-neutral-400 hover:text-[#00f0d6] hover:bg-white/5 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- NAVBAR SUPERIOR MINIMALISTA -->
-  <header class="fixed top-0 left-0 right-0 z-40 px-6 sm:px-12 py-6 flex items-center justify-center pointer-events-none">
-    <!-- Navegación rápida central -->
-    <nav class="pointer-events-auto flex items-center gap-5 sm:gap-8 px-6 py-2.5 rounded-full bg-[#010a0c]/70 border border-white/10 backdrop-blur-md text-[11px] sm:text-xs uppercase tracking-[0.18em] text-neutral-300 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-      <a href="#hero" class="hover:text-white transition">Inicio</a>
-      <a href="#portafolio" class="hover:text-[#00f0d6] transition">Portafolio</a>
-      <a href="#manifiesto" class="hover:text-white transition">Manifiesto</a>
-      <a href="#contacto" class="hover:text-[#00f0d6] transition">Contacto</a>
-    </nav>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- BLOQUE 1: HERO INTERACTIVO 3D CON THREE.JS                            -->
-  <!-- ===================================================================== -->
-  <section id="hero" class="relative w-full h-screen min-h-[680px] flex flex-col justify-end pb-24 sm:pb-28 px-6 sm:px-14 overflow-hidden">
-    
-    <!-- Canvas 3D de Three.js (Cinta helicoidal cinematográfica turquesa) -->
-    <div id="hero-canvas-container" class="absolute inset-0 z-0"></div>
+  <!-- Hero Minimalista -->
+  <section id="inicio" class="max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 border-b border-white/10">
+    <p class="text-xs uppercase tracking-[0.25em] accent-text font-semibold mb-4">
+      Dirección Creativa &bull; Producción Audiovisual &bull; Estrategia
+    </p>
+    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white max-w-4xl leading-[1.1]">
+      Piezas visuales diseñadas para detener el scroll y convertir atención en resultados.
+    </h1>
+    <p class="mt-6 text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed">
+      Combinamos estética cinematográfica, diseño estratégico y enfoque comercial para marcas que buscan destacar en los primeros 3 segundos.
+    </p>
 
-    <!-- Viñeta e iluminación volumétrica superpuesta para legibilidad perfecta -->
-    <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#010809] via-[#010809]/35 to-transparent"></div>
-    <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-[#010809]/85 via-transparent to-[#010809]/40"></div>
-
-    <!-- Superposición tipográfica editorial -->
-    <div class="relative z-20 max-w-6xl w-full mx-auto">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#00f0d6]/35 bg-[#063940]/45 backdrop-blur-md mb-5">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#00f0d6] animate-pulse"></span>
-          <span data-editable="heroBadge" class="text-[11px] uppercase tracking-[0.22em] text-[#5efce8] font-medium">Visual Director & Content Creator</span>
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl leading-[0.98] tracking-[-0.03em] uppercase mb-5">
-          <span data-editable="heroTitleLine1" class="block font-extralight text-white/95">NO SOLO PUBLIQUES.</span>
-          <span class="block mt-1">
-            <span data-editable="heroTitleLine2Light" class="font-light text-white">GENERA UN </span>
-            <span data-editable="heroTitleLine2Bold" class="font-extrabold text-white drop-shadow-[0_0_28px_rgba(0,240,214,0.65)]">IMPACTO.</span>
-          </span>
-        </h1>
-
-        <p data-editable="heroSubtitle" class="text-sm sm:text-lg text-neutral-300 font-light max-w-xl leading-relaxed mb-8">
-          Visuales creativos diseñados para capturar la atención en los primeros 3 segundos y hacer que tu marca destaque con dirección estética cinematográfica.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#portafolio" class="pill-cta group">
-            <span data-editable="heroCtaText">EXPLORAR PORTAFOLIO</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
-          </a>
-
-          <span class="text-xs text-neutral-400 font-light hidden sm:inline-block">
-            Mueve el cursor para interactuar con la cinta 3D
-          </span>
-        </div>
+    <!-- Métricas -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-10 border-t border-white/10">
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-white">+150</div>
+        <div class="text-xs uppercase tracking-wider text-gray-400 mt-1">Proyectos entregados</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-bold accent-text">+12M</div>
+        <div class="text-xs uppercase tracking-wider text-gray-400 mt-1">Visualizaciones orgánicas &amp; Ads</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-white">3.0s</div>
+        <div class="text-xs uppercase tracking-wider text-gray-400 mt-1">Gancho visual estratégico</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-bold accent-text">4X</div>
+        <div class="text-xs uppercase tracking-wider text-gray-400 mt-1">Retorno promedio en campañas</div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- BLOQUE 2: PORTAFOLIO INTERACTIVO DE 4 CUADROS                          -->
-  <!-- ===================================================================== -->
-  <section id="portafolio" class="relative z-20 py-24 sm:py-32 px-6 sm:px-14 max-w-7xl mx-auto">
-    
-    <!-- Encabezado de sección -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 border-b border-white/10 pb-8">
+  <!-- Portafolio -->
+  <section id="portafolio" class="max-w-6xl mx-auto px-6 py-20 border-b border-white/10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
-        <p data-editable="portfolioEyebrow" class="text-xs uppercase tracking-[0.25em] text-[#00f0d6] font-semibold mb-3">01 / ÁREAS DE CREACIÓN</p>
-        <h2 class="font-display text-3xl sm:text-5xl tracking-[-0.02em] uppercase">
-          <span data-editable="portfolioTitleLight" class="font-extralight text-white">PORTAFOLIO </span>
-          <span data-editable="portfolioTitleBold" class="font-bold text-white">MULTIDISCIPLINARIO</span>
-        </h2>
+        <p class="text-xs uppercase tracking-[0.25em] accent-text font-semibold mb-2">Trabajo Seleccionado</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Portafolio</h2>
       </div>
-      <p data-editable="portfolioDesc" class="text-sm text-neutral-400 font-light max-w-md leading-relaxed">
-        Selecciona cualquiera de los 4 pilares creativos para explorar proyectos, reproducir piezas audiovisuales o cargar nuevo material directamente al portafolio.
+      <p id="categoryDescription" class="text-sm text-gray-400 max-w-md">
+        Explora proyectos por especialidad o visualiza la selección completa de diseño, fotografía, producción audiovisual y marketing.
       </p>
     </div>
 
-    <!-- GRID DE 4 CUADROS INTERACTIVOS (Diseño, Fotografía, Audiovisual, Marketing Digital) -->
-    <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8">
-      <!-- Se renderiza dinámicamente desde JS para soportar carga, edición y persistencia -->
+    <!-- Filtros de Categoría -->
+    <div id="filterBar" class="flex flex-wrap gap-2 mb-10">
+      <button data-filter="all" class="filter-btn px-4 py-2 rounded text-xs font-medium uppercase tracking-wider bg-[#00f0d6] text-[#080a0c] transition-colors">
+        Todos
+      </button>
+      <button data-filter="design" class="filter-btn px-4 py-2 rounded text-xs font-medium uppercase tracking-wider bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
+        01 / Diseño
+      </button>
+      <button data-filter="photo" class="filter-btn px-4 py-2 rounded text-xs font-medium uppercase tracking-wider bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
+        02 / Fotografía
+      </button>
+      <button data-filter="video" class="filter-btn px-4 py-2 rounded text-xs font-medium uppercase tracking-wider bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
+        03 / Audiovisual
+      </button>
+      <button data-filter="marketing" class="filter-btn px-4 py-2 rounded text-xs font-medium uppercase tracking-wider bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
+        04 / Marketing Digital
+      </button>
     </div>
+
+    <!-- Grilla de Proyectos -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- BLOQUE 3: MANIFIESTO & FILOSOFÍA VISUAL                               -->
-  <!-- ===================================================================== -->
-  <section id="manifiesto" class="relative z-20 py-24 sm:py-32 px-6 sm:px-14 border-t border-white/10 overflow-hidden">
-    <!-- Resplandor turquesa de fondo -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] rounded-full bg-[#00f0d6]/10 blur-[140px] pointer-events-none"></div>
+  <!-- Filosofía -->
+  <section id="filosofia" class="max-w-6xl mx-auto px-6 py-20 border-b border-white/10">
+    <p class="text-xs uppercase tracking-[0.25em] accent-text font-semibold mb-2">Enfoque de Trabajo</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">Filosofía</h2>
 
-    <div class="max-w-7xl mx-auto relative">
-      <p data-editable="manifestoEyebrow" class="text-xs uppercase tracking-[0.25em] text-[#00f0d6] font-semibold mb-12">02 / FILOSOFÍA DE IMPACTO</p>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
-        
-        <!-- Tarjeta Filosofía 1: 3 SEGUNDOS -->
-        <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col justify-between min-h-[420px]">
-          <!-- Efecto visual de estela de luz turquesa horizontal -->
-          <div class="absolute -right-16 top-1/2 -translate-y-1/2 w-80 h-32 bg-gradient-to-r from-[#00f0d6]/35 via-[#00b8a9]/20 to-transparent blur-2xl rotate-[-12deg] pointer-events-none"></div>
-          <div class="absolute right-0 top-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-[#00f0d6]/60 to-transparent pointer-events-none"></div>
-
-          <div class="relative z-10">
-            <span class="inline-block text-xs font-mono uppercase tracking-widest text-[#5efce8] border border-[#00f0d6]/35 rounded-full px-3 py-1 mb-6">
-              ATENCIÓN INMEDIATA
-            </span>
-            <h3 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-[1.02] mb-4">
-              <span data-editable="m1TitleBold" class="font-bold text-white block">3 SEGUNDOS.</span>
-              <span data-editable="m1TitleLight" class="font-extralight text-neutral-200 block text-2xl sm:text-3xl mt-2">ES TODO LO QUE TIENES PARA DETENER EL SCROLL.</span>
-            </h3>
-            <p data-editable="m1Desc" class="text-sm sm:text-base text-neutral-400 font-light leading-relaxed max-w-md mt-4">
-              Diseñamos ganchos visuales, ritmo de edición cinematográfico y dirección de arte de alto contraste que obligan al espectador a detenerse y mirar.
-            </p>
-          </div>
-
-          <div class="relative z-10 pt-8 mt-8 border-t border-white/10 flex items-center justify-between">
-            <a href="#contacto" class="pill-cta text-xs">
-              <span data-editable="m1Cta">HAZ QUE CADA SEGUNDO CUENTE</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Tarjeta Filosofía 2: SIN ESTRATEGIA NO HAY RESULTADOS -->
-        <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col justify-between min-h-[420px]">
-          <!-- Luz vertical turquesa estilo estudio -->
-          <div class="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-[#00b8a9]/20 to-transparent pointer-events-none"></div>
-
-          <div class="relative z-10">
-            <span class="inline-block text-xs font-mono uppercase tracking-widest text-[#5efce8] border border-[#00f0d6]/35 rounded-full px-3 py-1 mb-6">
-              DIRECCIÓN ESTRATÉGICA
-            </span>
-            <h3 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-[1.02] mb-4">
-              <span data-editable="m2TitleLight" class="font-extralight text-white block">SIN ESTRATEGIA.</span>
-              <span data-editable="m2TitleBold" class="font-bold text-white block">NO HAY RESULTADOS.</span>
-            </h3>
-            <p data-editable="m2Desc" class="text-sm sm:text-base text-neutral-300 font-light leading-relaxed max-w-md mt-4">
-              Publicar sin un plan es solo decorar. Cada pieza de diseño, fotografía y video responde a una arquitectura clara de posicionamiento y conversión.
-            </p>
-          </div>
-
-          <div class="relative z-10 pt-8 mt-8 border-t border-white/10 flex items-center justify-between">
-            <a href="#contacto" class="pill-cta text-xs">
-              <span data-editable="m2Cta">CREAR CON PROPÓSITO</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
-          </div>
-        </div>
-
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="p-8 rounded-xl bg-white/[0.03] border border-white/10">
+        <span class="text-xs font-mono accent-text uppercase tracking-widest">Principio 01</span>
+        <h3 class="text-xl font-semibold text-white mt-3 mb-3">La regla de los 3 Segundos</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          En entornos digitales saturados, la atención no se pide: se captura. Cada encuadre, titular y transición se diseña para generar impacto inmediato desde el primer instante.
+        </p>
       </div>
-
-      <!-- Barra de Métricas Editables -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
-        <div class="glass-card rounded-2xl p-6 text-center">
-          <div data-editable="stat1Num" class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">+150</div>
-          <div data-editable="stat1Label" class="text-xs uppercase tracking-widest text-neutral-400">Proyectos Entregados</div>
-        </div>
-        <div class="glass-card rounded-2xl p-6 text-center">
-          <div data-editable="stat2Num" class="font-display text-3xl sm:text-4xl font-bold text-[#00f0d6] mb-1">+12M</div>
-          <div data-editable="stat2Label" class="text-xs uppercase tracking-widest text-neutral-400">Reproducciones Orgánicas</div>
-        </div>
-        <div class="glass-card rounded-2xl p-6 text-center">
-          <div data-editable="stat3Num" class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">3.0s</div>
-          <div data-editable="stat3Label" class="text-xs uppercase tracking-widest text-neutral-400">Retención Hook Rate</div>
-        </div>
-        <div class="glass-card rounded-2xl p-6 text-center">
-          <div data-editable="stat4Num" class="font-display text-3xl sm:text-4xl font-bold text-[#00f0d6] mb-1">4X</div>
-          <div data-editable="stat4Label" class="text-xs uppercase tracking-widest text-neutral-400">Retorno en Campañas</div>
-        </div>
+      <div class="p-8 rounded-xl bg-white/[0.03] border border-white/10">
+        <span class="text-xs font-mono accent-text uppercase tracking-widest">Principio 02</span>
+        <h3 class="text-xl font-semibold text-white mt-3 mb-3">Sin estrategia no hay resultados</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          La estética sin objetivo comercial es solo decoración. Alineamos cada pieza gráfica y audiovisual con métricas reales de retención, posicionamiento y conversión.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- BLOQUE 4: CONTACTO & CIERRE ALL-IN-ONE                                -->
-  <!-- ===================================================================== -->
-  <section id="contacto" class="relative z-20 py-24 sm:py-32 px-6 sm:px-14 border-t border-white/10">
-    <div class="max-w-7xl mx-auto">
-      <div class="glass-card rounded-3xl p-8 sm:p-14 lg:p-16 relative overflow-hidden">
-        <!-- Resplandor turquesa esquina -->
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#00f0d6]/20 blur-[100px] pointer-events-none"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
-          <!-- Columna izquierda: Llamado a la acción y redes -->
-          <div class="lg:col-span-6 flex flex-col justify-between">
-            <div>
-              <p data-editable="contactEyebrow" class="text-xs uppercase tracking-[0.25em] text-[#00f0d6] font-semibold mb-4">03 / INICIEMOS UN PROYECTO</p>
-              <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight leading-[0.98] mb-6">
-                <span data-editable="contactTitleLight" class="font-extralight text-white block">CREA CON</span>
-                <span data-editable="contactTitleBold" class="font-extrabold text-white block">PROPÓSITO.</span>
-              </h2>
-              <p data-editable="contactDesc" class="text-sm sm:text-base text-neutral-300 font-light leading-relaxed max-w-md mb-8">
-                ¿Listo para transformar la presencia visual de tu marca? Escríbeme para producciones audiovisuales, dirección de arte, fotografía o estrategia digital.
-              </p>
-
-              <!-- Correo directo con botón de copia -->
-              <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/15 mb-8">
-                <span id="contactEmailText" data-editable="contactEmail" class="text-sm text-white font-medium">alan.saranco@gmail.com</span>
-                <button onclick="copyEmail()" class="px-3 py-1 rounded-full bg-[#00f0d6] hover:bg-[#5efce8] text-[11px] font-bold uppercase tracking-wider text-[#010809] transition">
-                  Copiar
-                </button>
-              </div>
-            </div>
-
-            <!-- Enlaces Sociales Editables -->
-            <div class="flex flex-wrap gap-3">
-              <a href="#contacto" data-editable="socialIgLabel" class="px-4 py-2 rounded-full border border-white/15 hover:border-[#00f0d6] text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition">Instagram</a>
-              <a href="#contacto" data-editable="socialBeLabel" class="px-4 py-2 rounded-full border border-white/15 hover:border-[#00f0d6] text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition">Behance</a>
-              <a href="#contacto" data-editable="socialYtLabel" class="px-4 py-2 rounded-full border border-white/15 hover:border-[#00f0d6] text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition">YouTube</a>
-              <a href="#contacto" data-editable="socialTtLabel" class="px-4 py-2 rounded-full border border-white/15 hover:border-[#00f0d6] text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition">TikTok</a>
-            </div>
-          </div>
-
-          <!-- Columna derecha: Formulario de contacto rápido -->
-          <div class="lg:col-span-6">
-            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4 bg-[#010a0c]/75 p-6 sm:p-8 rounded-2xl border border-white/10">
-              <div>
-                <label class="block text-xs uppercase tracking-widest text-neutral-400 mb-2">Tu Nombre / Marca</label>
-                <input id="contactNameInput" type="text" required placeholder="Ej. Estudio Creativo Nova" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#00f0d6] transition" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs uppercase tracking-widest text-neutral-400 mb-2">Correo Electrónico</label>
-                  <input id="contactSenderEmailInput" type="email" required placeholder="tu@marca.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#00f0d6] transition" />
-                </div>
-                <div>
-                  <label class="block text-xs uppercase tracking-widest text-neutral-400 mb-2">Área de Interés</label>
-                  <select id="contactAreaInput" class="w-full px-4 py-3 rounded-xl bg-[#031619] border border-white/15 text-sm text-white focus:outline-none focus:border-[#00f0d6] transition">
-                    <option value="Diseño">Diseño & Identidad</option>
-                    <option value="Fotografía">Fotografía Editorial / Producto</option>
-                    <option value="Audiovisual">Producción Audiovisual / Reels</option>
-                    <option value="Marketing Digital">Marketing Digital & Estrategia</option>
-                    <option value="Campaña Integral">Campaña All-in-One</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs uppercase tracking-widest text-neutral-400 mb-2">Detalles del Proyecto</label>
-                <textarea id="contactDetailsInput" rows="3" required placeholder="Cuéntame sobre tus objetivos, fechas y visión..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#00f0d6] transition"></textarea>
-              </div>
-
-              <button type="submit" class="pill-cta w-full justify-center py-3.5 text-sm font-medium">
-                <span>ENVIAR PROPUESTA</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </button>
-            </form>
-          </div>
-        </div>
+  <!-- Contacto -->
+  <section id="contacto" class="max-w-6xl mx-auto px-6 py-20">
+    <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-8 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] accent-text font-semibold mb-2">Hablemos de tu proyecto</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white">¿Listo para elevar tu marca?</h2>
+        <p class="text-gray-400 text-sm md:text-base mt-3 max-w-xl">
+          Escríbenos directamente para producciones audiovisuales, fotografía comercial, identidad visual o campañas digitales.
+        </p>
       </div>
-
-      <!-- Footer -->
-      <footer class="mt-14 pb-24 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
-        <span data-editable="footerCopyright">© 2026 VISUAL CREATOR STUDIO — Todos los derechos reservados.</span>
-        <span>Portafolio Interactivo Editable · Three.js & Tailwind</span>
-      </footer>
+      <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+        <a href="mailto:alan.saranco@gmail.com" class="px-6 py-3.5 rounded font-semibold text-sm accent-bg hover:opacity-90 transition-opacity text-center">
+          alan.saranco@gmail.com
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: VISOR DE CATEGORÍA & GESTOR DE CARGA DE CONTENIDO            -->
-  <!-- ===================================================================== -->
-  <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xl p-4 sm:p-6 overflow-y-auto">
-    <div class="relative w-full max-w-6xl bg-[#021215] border border-[#00f0d6]/35 rounded-3xl shadow-[0_0_60px_rgba(0,240,214,0.22)] overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      
-      <!-- Cabecera Modal -->
-      <div class="px-6 sm:px-10 py-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 bg-[#010a0c]/85">
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <div class="font-semibold tracking-[0.2em] uppercase text-gray-300">
+        PLUS<span class="accent-text">FILM</span>
+      </div>
+
+      <!-- Redes Sociales -->
+      <div class="flex items-center gap-5">
+        <a
+          href="https://www.instagram.com/plusfilm.ec/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de PLUSFILM"
+          title="Instagram (@plusfilm.ec)"
+          class="text-gray-400 hover:text-[#00f0d6] transition-colors flex items-center gap-2"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span class="hidden md:inline tracking-wider uppercase text-[11px]">Instagram</span>
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@plusfilm.ec"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="TikTok de PLUSFILM"
+          title="TikTok (@plusfilm.ec)"
+          class="text-gray-400 hover:text-[#00f0d6] transition-colors flex items-center gap-2"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+          </svg>
+          <span class="hidden md:inline tracking-wider uppercase text-[11px]">TikTok</span>
+        </a>
+      </div>
+
+      <div>&copy; <span id="currentYear"></span> PLUSFILM. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal para vista previa interna -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4">
+    <div class="relative w-full max-w-4xl bg-[#0e1216] border border-white/15 rounded-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
         <div>
-          <span id="modalCatBadge" class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#00f0d6]">01 / PILAR CREATIVO</span>
-          <h3 id="modalCatTitle" class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white">Diseño</h3>
+          <span id="lightboxCategory" class="text-[11px] uppercase tracking-widest accent-text font-semibold"></span>
+          <h3 id="lightboxTitle" class="text-lg font-semibold text-white"></h3>
         </div>
-
-        <div class="flex items-center gap-3">
-          <button onclick="toggleUploadDrawer()" class="px-4 py-2 rounded-full bg-[#00f0d6] hover:bg-[#5efce8] text-[#010809] text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(0,240,214,0.4)] transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            <span>Subir Contenido</span>
-          </button>
-
-          <button onclick="closeCategoryModal()" class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition" title="Cerrar">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
+        <button id="closeLightbox" class="text-gray-400 hover:text-white text-2xl leading-none px-2">&times;</button>
       </div>
-
-      <!-- Panel Desplegable para Cargar Nuevo Contenido (Imagen, Video o URL/Google Drive) -->
-      <div id="uploadDrawer" class="hidden border-b border-[#00f0d6]/30 bg-gradient-to-b from-[#063940]/45 to-[#010a0c]/95 px-6 sm:px-10 py-6">
-        <div class="flex items-center justify-between mb-4">
-          <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Añadir Nuevo Proyecto a <span id="uploadCatName" class="text-[#00f0d6]">Categoría</span></h4>
-          <button onclick="toggleUploadDrawer()" class="text-xs text-neutral-400 hover:text-white">Cancelar</button>
-        </div>
-
-        <form onsubmit="handleAddProject(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-          <!-- Zona Drag & Drop de archivo local -->
-          <div class="md:col-span-5">
-            <label id="dropZone" class="flex flex-col items-center justify-center w-full h-36 rounded-2xl border-2 border-dashed border-[#00f0d6]/40 hover:border-[#00f0d6] bg-[#010a0c]/70 cursor-pointer transition p-4 text-center">
-              <svg class="w-7 h-7 text-[#00f0d6] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-              <span id="dropZoneText" class="text-xs font-medium text-neutral-200">Arrastra una imagen o video MP4 aquí, o haz clic</span>
-              <span class="text-[10px] text-neutral-500 mt-1">JPG, PNG, WEBP, GIF, MP4, WEBM</span>
-              <input type="file" id="fileUploadInput" accept="image/*,video/*" class="hidden" onchange="handleFileSelect(event)" />
-            </label>
-          </div>
-
-          <!-- Campos de metadatos y URL externa -->
-          <div class="md:col-span-7 space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Título del Proyecto *</label>
-                <input type="text" id="projTitle" required placeholder="Ej. Campaña Nocturna 2026" class="w-full px-3.5 py-2 rounded-xl bg-[#010a0c]/70 border border-white/15 text-sm text-white focus:border-[#00f0d6] focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Cliente / Etiqueta</label>
-                <input type="text" id="projClient" placeholder="Ej. Nike / Editorial" class="w-full px-3.5 py-2 rounded-xl bg-[#010a0c]/70 border border-white/15 text-sm text-white focus:border-[#00f0d6] focus:outline-none" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">O pega URL de Google Drive (Foto/Video), Imagen, YouTube o Vimeo</label>
-              <input type="url" id="projUrl" placeholder="https://drive.google.com/file/d/.../view o enlace directo" class="w-full px-3.5 py-2 rounded-xl bg-[#010a0c]/70 border border-white/15 text-sm text-white focus:border-[#00f0d6] focus:outline-none" />
-              <p class="text-[10px] text-neutral-400 mt-1">Nota: Para Google Drive asegúrate de que el archivo esté compartido como "Cualquier persona con el enlace".</p>
-            </div>
-
-            <div>
-              <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Descripción / Resultados</label>
-              <input type="text" id="projDesc" placeholder="Breve historia, concepto visual o métricas obtenidas..." class="w-full px-3.5 py-2 rounded-xl bg-[#010a0c]/70 border border-white/15 text-sm text-white focus:border-[#00f0d6] focus:outline-none" />
-            </div>
-
-            <div class="pt-1 flex justify-end">
-              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#00f0d6] hover:bg-[#5efce8] text-[#010809] text-xs font-bold uppercase tracking-wider transition">
-                Publicar en Galería
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- Grid de Proyectos dentro de la Categoría -->
-      <div id="modalProjectsGrid" class="p-6 sm:p-10 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Proyectos renderizados dinámicamente -->
+      <div id="lightboxBody" class="bg-black flex items-center justify-center min-h-[300px] max-h-[75vh] overflow-hidden"></div>
+      <div class="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+        <span id="lightboxDesc"></span>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: LIGHTBOX DE VISTA COMPLETA DE PROYECTO                       -->
-  <!-- ===================================================================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 backdrop-blur-2xl p-4 sm:p-8">
-    <button onclick="closeLightbox()" class="absolute top-6 right-6 z-10 p-3 rounded-full bg-white/10 hover:bg-[#00f0d6] hover:text-[#010809] text-white transition">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
-
-    <div class="max-w-5xl w-full flex flex-col items-center">
-      <div id="lightboxMediaContainer" class="w-full max-h-[72vh] flex items-center justify-center rounded-2xl overflow-hidden border border-white/15 bg-black shadow-[0_0_50px_rgba(0,240,214,0.28)]">
-        <!-- Imagen, Video o Iframe -->
-      </div>
-      <div class="w-full mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
-        <div>
-          <span id="lightboxClient" class="text-xs uppercase tracking-widest text-[#00f0d6] font-semibold"></span>
-          <h4 id="lightboxTitle" class="text-xl sm:text-2xl font-bold text-white"></h4>
-          <p id="lightboxDesc" class="text-sm text-neutral-300 font-light mt-1"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: PERSONALIZAR FOTOGRAMAS DE LA CINTA 3D (HERO THREE.JS)       -->
-  <!-- ===================================================================== -->
-  <div id="heroFilmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xl p-4">
-    <div class="w-full max-w-2xl bg-[#021215] border border-[#00f0d6]/40 rounded-3xl p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
-        <div>
-          <h3 class="font-display text-xl font-bold uppercase text-white">Fotogramas de la Cinta 3D</h3>
-          <p class="text-xs text-neutral-400 mt-0.5">Sube tus propias imágenes para proyectarlas en la espiral 3D del Hero.</p>
-        </div>
-        <button onclick="closeHeroFilmModal()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="mb-5">
-        <label class="block w-full rounded-2xl border-2 border-dashed border-[#00f0d6]/40 hover:border-[#00f0d6] bg-[#010a0c]/70 p-6 text-center cursor-pointer transition">
-          <span class="text-sm font-medium text-white block">+ Seleccionar imágenes para la cinta 3D (múltiple)</span>
-          <span class="text-xs text-neutral-400 block mt-1">Se aplicarán automáticamente con filtro cinematográfico turquesa</span>
-          <input type="file" accept="image/*" multiple class="hidden" onchange="handleHeroFilmUpload(event)" />
-        </label>
-      </div>
-
-      <div id="heroFilmThumbs" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 max-h-48 overflow-y-auto mb-5">
-        <!-- Miniaturas actuales -->
-      </div>
-
-      <div class="flex justify-between items-center pt-3 border-t border-white/10">
-        <button onclick="resetHeroFilmTextures()" class="text-xs text-neutral-400 hover:text-[#00f0d6]">Restaurar fotogramas base</button>
-        <button onclick="closeHeroFilmModal()" class="px-5 py-2 rounded-full bg-[#00f0d6] hover:bg-[#5efce8] text-xs font-bold text-[#010809]">Listo</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST DE NOTIFICACIÓN (Sin usar alert()) -->
-  <div id="toastNotification" class="fixed top-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
-    <div class="px-5 py-2.5 rounded-full bg-[#041f24] border border-[#00f0d6]/60 text-white text-xs font-medium shadow-[0_0_25px_rgba(0,240,214,0.45)] flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-[#00f0d6]"></span>
-      <span id="toastMessage">Guardado correctamente</span>
-    </div>
-  </div>
-
-  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO (Sin usar confirm()) -->
-  <div id="confirmResetModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="max-w-sm w-full bg-[#031619] border border-[#00f0d6]/40 rounded-2xl p-6 text-center">
-      <h4 class="text-lg font-bold text-white mb-2">¿Restaurar portafolio?</h4>
-      <p class="text-xs text-neutral-400 mb-6">Se restablecerán todos los textos y proyectos cargados a sus valores iniciales de fábrica.</p>
-      <div class="flex justify-center gap-3">
-        <button onclick="closeConfirmReset()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white">Cancelar</button>
-        <button onclick="confirmResetPortfolio()" class="px-4 py-2 rounded-full bg-[#00f0d6] hover:bg-[#5efce8] text-xs font-bold text-[#010809]">Sí, restaurar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- LÓGICA DE ESTADO, CMS VISUAL, GALERÍAS Y ESCENA THREE.JS 3D           -->
-  <!-- ===================================================================== -->
   <script>
-    // -------------------------------------------------------------------------
-    // 1. DATOS INICIALES DEL PORTAFOLIO (4 CATEGORÍAS OBLIGATORIAS)
-    // -------------------------------------------------------------------------
-    const STORAGE_KEY = 'interactive_portfolio_turquoise_clean_v1';
-
-    const defaultPortfolioData = {
-      texts: {
-        heroBadge: 'Visual Director & Content Creator',
-        heroTitleLine1: 'NO SOLO PUBLIQUES.',
-        heroTitleLine2Light: 'GENERA UN ',
-        heroTitleLine2Bold: 'IMPACTO.',
-        heroSubtitle: 'Visuales creativos diseñados para capturar la atención en los primeros 3 segundos y hacer que tu marca destaque con dirección estética cinematográfica.',
-        heroCtaText: 'EXPLORAR PORTAFOLIO',
-        portfolioEyebrow: '01 / ÁREAS DE CREACIÓN',
-        portfolioTitleLight: 'PORTAFOLIO ',
-        portfolioTitleBold: 'MULTIDISCIPLINARIO',
-        portfolioDesc: 'Selecciona cualquiera de los 4 pilares creativos para explorar proyectos, reproducir piezas audiovisuales o cargar nuevo material directamente al portafolio.',
-        manifestoEyebrow: '02 / FILOSOFÍA DE IMPACTO',
-        m1TitleBold: '3 SEGUNDOS.',
-        m1TitleLight: 'ES TODO LO QUE TIENES PARA DETENER EL SCROLL.',
-        m1Desc: 'Diseñamos ganchos visuales, ritmo de edición cinematográfico y dirección de arte de alto contraste que obligan al espectador a detenerse y mirar.',
-        m1Cta: 'HAZ QUE CADA SEGUNDO CUENTE',
-        m2TitleLight: 'SIN ESTRATEGIA.',
-        m2TitleBold: 'NO HAY RESULTADOS.',
-        m2Desc: 'Publicar sin un plan es solo decorar. Cada pieza de diseño, fotografía y video responde a una arquitectura clara de posicionamiento y conversión.',
-        m2Cta: 'CREAR CON PROPÓSITO',
-        stat1Num: '+150',
-        stat1Label: 'Proyectos Entregados',
-        stat2Num: '+12M',
-        stat2Label: 'Reproducciones Orgánicas',
-        stat3Num: '3.0s',
-        stat3Label: 'Retención Hook Rate',
-        stat4Num: '4X',
-        stat4Label: 'Retorno en Campañas',
-        contactEyebrow: '03 / INICIEMOS UN PROYECTO',
-        contactTitleLight: 'CREA CON',
-        contactTitleBold: 'PROPÓSITO.',
-        contactDesc: '¿Listo para transformar la presencia visual de tu marca? Escríbeme para producciones audiovisuales, dirección de arte, fotografía o estrategia digital.',
-        contactEmail: 'alan.saranco@gmail.com',
-        socialIgLabel: 'Instagram',
-        socialBeLabel: 'Behance',
-        socialYtLabel: 'YouTube',
-        socialTtLabel: 'TikTok',
-        footerCopyright: '© 2026 VISUAL CREATOR STUDIO — Todos los derechos reservados.'
+    const categoriesInfo = {
+      all: {
+        label: 'Todos',
+        desc: 'Explora proyectos por especialidad o visualiza la selección completa de diseño, fotografía, producción audiovisual y marketing.'
       },
-      heroFilmImages: [], // Si está vacío, Three.js genera texturas procedurales cinematográficas
-      categories: [
-        {
-          id: 'diseno',
-          number: '01',
-          title: 'Diseño',
-          subtitle: 'IDENTIDAD VISUAL & DIRECCIÓN DE ARTE',
-          description: 'Sistemas visuales de alto impacto, branding estratégico, key visuals y piezas gráficas diseñadas para dominar el feed.',
-          coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80',
-          items: [
-            {
-              id: 'des-1',
-              type: 'image',
-              title: 'Identidad Visual — Eclipse Nocturno',
-              client: 'Branding & Dirección de Arte',
-              desc: 'Sistema tipográfico brutalista y paleta monocromática con acentos neón turquesa.',
-              src: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80'
-            },
-            {
-              id: 'des-2',
-              type: 'image',
-              title: 'Key Visuals — Lanzamiento Urbano',
-              client: 'Campaña Digital',
-              desc: 'Serie de carteles editoriales diseñados para retención inmediata en redes sociales.',
-              src: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=80'
-            }
-          ]
-        },
-        {
-          id: 'fotografia',
-          number: '02',
-          title: 'Fotografía',
-          subtitle: 'EDITORIAL, RETRATO & PRODUCTO',
-          description: 'Iluminación dramática, claroscuros cinematográficos y narrativa visual que eleva la percepción de valor de cada producto.',
-          coverImage: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80',
-          items: [
-            {
-              id: 'pho-1',
-              type: 'image',
-              title: 'Serie Claroscuro — Estudio Volumétrico',
-              client: 'Fotografía Editorial',
-              desc: 'Exploración de siluetas y luz rasante sobre fondos abisales.',
-              src: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80'
-            },
-            {
-              id: 'pho-2',
-              type: 'image',
-              title: 'Arquitectura & Sombras',
-              client: 'Serie Personal',
-              desc: 'Composición minimalista con alto contraste atmosférico.',
-              src: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1000&q=80'
-            }
-          ]
-        },
-        {
-          id: 'audiovisual',
-          number: '03',
-          title: 'Audiovisual',
-          subtitle: 'REELS, COMERCIALES & MOTION',
-          description: 'Producción y montaje dinámico con ganchos visuales en los primeros 3 segundos, diseño sonoro y etalonaje cinematográfico.',
-          coverImage: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1000&q=80',
-          items: [
-            {
-              id: 'vid-1',
-              type: 'image',
-              title: 'Showreel Cinematográfico 2026',
-              client: 'Dirección & Montaje',
-              desc: 'Compilación de piezas comerciales, videoclips y contenido vertical de alto impacto.',
-              src: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1000&q=80'
-            }
-          ]
-        },
-        {
-          id: 'marketing',
-          number: '04',
-          title: 'Marketing Digital',
-          subtitle: 'ESTRATEGIA DE CONTENIDO & GROWTH',
-          description: 'Arquitectura de contenido orientada a conversión, retención de audiencia y posicionamiento orgánico y pautado.',
-          coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
-          items: [
-            {
-              id: 'mkt-1',
-              type: 'image',
-              title: 'Estrategia Funnel Visual 360°',
-              client: 'Caso de Éxito — +340% Alcance',
-              desc: 'Reestructuración creativa enfocada en retención de los primeros 3 segundos y llamados a la acción claros.',
-              src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80'
-            }
-          ]
-        }
-      ]
+      design: {
+        label: '01 / Diseño',
+        desc: 'Sistemas de identidad visual, branding, piezas publicitarias y dirección de arte.'
+      },
+      photo: {
+        label: '02 / Fotografía',
+        desc: 'Fotografía comercial, eventos, retrato editorial y cobertura documental de alta resolución.'
+      },
+      video: {
+        label: '03 / Audiovisual',
+        desc: 'Producción comercial, videoclips, tomas aéreas y narrativa cinematográfica.'
+      },
+      marketing: {
+        label: '04 / Marketing Digital',
+        desc: 'Creatividades de alto rendimiento para Meta Ads, TikTok Ads y embudos de conversión.'
+      }
     };
 
-    let portfolioState = JSON.parse(JSON.stringify(defaultPortfolioData));
-    let isEditMode = false;
-    let activeCategoryId = null;
-    let pendingUploadFileData = null;
-    let pendingUploadFileType = 'image';
-
-    // -------------------------------------------------------------------------
-    // 2. PERSISTENCIA EN INDEXEDDB (ALTA CAPACIDAD) Y CARGA INICIAL
-    // -------------------------------------------------------------------------
-    const DB_NAME = 'PortfolioCreatorDB';
-    const DB_STORE = 'portfolioStateStore';
-
-    function openPortfolioDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB no soportado'));
-          return;
-        }
-        const request = indexedDB.open(DB_NAME, 1);
-        request.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE);
-          }
-        };
-        request.onsuccess = (e) => resolve(e.target.result);
-        request.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    async function saveToIndexedDB(data) {
-      const db = await openPortfolioDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readwrite');
-        tx.objectStore(DB_STORE).put(data, STORAGE_KEY);
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    async function loadFromIndexedDB() {
-      const db = await openPortfolioDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readonly');
-        const req = tx.objectStore(DB_STORE).get(STORAGE_KEY);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    async function loadPortfolioState() {
-      let parsed = null;
-      try {
-        parsed = await loadFromIndexedDB();
-      } catch (e) {
-        console.warn('No se pudo leer IndexedDB:', e);
+    const projects = [
+      {
+        id: 'proj-1',
+        title: 'Diseño Publicitario',
+        category: 'design',
+        categoryLabel: '01 / Diseño',
+        description: 'Campañas gráficas, piezas institucionales y comunicación visual estratégica.',
+        thumbnail: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80',
+        externalUrl: 'https://www.behance.net/gallery/56964303/Disenos-Educacion',
+        ctaLabel: 'Ver en Behance →'
+      },
+      {
+        id: 'proj-2',
+        title: 'Branding',
+        category: 'design',
+        categoryLabel: '01 / Diseño',
+        description: 'Construcción de marcas, diseño de logotipos y sistemas de identidad corporativa.',
+        thumbnail: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=900&q=80',
+        externalUrl: 'https://www.behance.net/gallery/48027775/Logos',
+        ctaLabel: 'Ver en Behance →'
+      },
+      {
+        id: 'proj-3',
+        title: 'Fotografías Cumpleaños',
+        category: 'photo',
+        categoryLabel: '02 / Fotografía',
+        description: 'Cobertura fotográfica editorial, iluminación natural y momentos espontáneos.',
+        thumbnail: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
+        externalUrl: 'https://www.playbook.com/s/plusfilm/KFgxzrE2jpxCAkw6y8kS2AWm',
+        ctaLabel: 'Ver en Playbook →'
+      },
+      {
+        id: 'proj-4',
+        title: 'Spot Comercial — Marca & Movimiento',
+        category: 'video',
+        categoryLabel: '03 / Audiovisual',
+        description: 'Dirección de fotografía, edición dinámica y diseño sonoro para lanzamiento digital.',
+        thumbnail: 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=900&q=80',
+        mediaType: 'image',
+        mediaUrl: 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=1400&q=85',
+        ctaLabel: 'Ver proyecto →'
+      },
+      {
+        id: 'proj-5',
+        title: 'Campaña Performance — Social Ads',
+        category: 'marketing',
+        categoryLabel: '04 / Marketing Digital',
+        description: 'Creatividades orientadas a conversión con ganchos visuales en los primeros 3 segundos.',
+        thumbnail: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+        mediaType: 'image',
+        mediaUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',
+        ctaLabel: 'Ver proyecto →'
       }
+    ];
 
-      if (!parsed) {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) parsed = JSON.parse(saved);
-        } catch (e) {
-          console.warn('No se pudo leer localStorage:', e);
-        }
-      }
+    let activeFilter = 'all';
 
-      if (parsed) {
-        portfolioState = {
-          ...defaultPortfolioData,
-          ...parsed,
-          texts: { ...defaultPortfolioData.texts, ...(parsed.texts || {}) }
-        };
-      }
-      applyTextsToDOM();
-      renderCategoriesGrid();
-    }
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = activeFilter === 'all'
+        ? projects
+        : projects.filter(p => p.category === activeFilter);
 
-    async function savePortfolioState(showFeedback = false) {
-      document.querySelectorAll('[data-editable]').forEach(el => {
-        const key = el.getAttribute('data-editable');
-        if (key) {
-          portfolioState.texts[key] = el.innerText.trim();
-        }
-      });
-
-      try {
-        await saveToIndexedDB(portfolioState);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
-        } catch (_) {
-          // Si supera los 5MB de localStorage, IndexedDB ya lo guardó sin límite
-        }
-        if (showFeedback) {
-          showToast('Cambios guardados correctamente en almacenamiento ampliado');
-        }
-      } catch (e) {
-        console.warn('Error guardando estado:', e);
-        if (showFeedback) {
-          showToast('Error al guardar localmente: usa Exportar HTML o Respaldo');
-        }
-      }
-    }
-
-    function applyTextsToDOM() {
-      document.querySelectorAll('[data-editable]').forEach(el => {
-        const key = el.getAttribute('data-editable');
-        if (key && portfolioState.texts[key] !== undefined) {
-          el.innerText = portfolioState.texts[key];
-        }
-      });
-    }
-
-    // -------------------------------------------------------------------------
-    // 3. MODO EDICIÓN EN VIVO (CMS VISUAL SIN CÓDIGO)
-    // -------------------------------------------------------------------------
-    function toggleEditMode() {
-      isEditMode = !isEditMode;
-      const body = document.body;
-      const btn = document.getElementById('toggleEditBtn');
-      const dot = document.getElementById('editStatusDot');
-
-      if (isEditMode) {
-        body.classList.add('edit-mode');
-        btn.innerText = 'Finalizar Edición';
-        btn.classList.remove('bg-white/10', 'text-white');
-        btn.classList.add('bg-[#00f0d6]', 'text-[#010809]', 'shadow-[0_0_15px_rgba(0,240,214,0.65)]');
-        dot.classList.remove('bg-neutral-500');
-        dot.classList.add('bg-[#00f0d6]', 'animate-ping');
-
-        document.querySelectorAll('[data-editable]').forEach(el => {
-          el.setAttribute('contenteditable', 'true');
-          el.addEventListener('blur', autoSaveOnBlur);
-        });
-        showToast('Modo Edición activado: haz clic sobre cualquier texto para editarlo');
-      } else {
-        body.classList.remove('edit-mode');
-        btn.innerText = 'Activar Modo Edición';
-        btn.classList.add('bg-white/10', 'text-white');
-        btn.classList.remove('bg-[#00f0d6]', 'text-[#010809]', 'shadow-[0_0_15px_rgba(0,240,214,0.65)]');
-        dot.classList.add('bg-neutral-500');
-        dot.classList.remove('bg-[#00f0d6]', 'animate-ping');
-
-        document.querySelectorAll('[data-editable]').forEach(el => {
-          el.removeAttribute('contenteditable');
-          el.removeEventListener('blur', autoSaveOnBlur);
-        });
-        savePortfolioState(true);
-      }
-      renderCategoriesGrid();
-    }
-
-    function autoSaveOnBlur() {
-      savePortfolioState(false);
-    }
-
-    // -------------------------------------------------------------------------
-    // 4. RENDERIZADO DE LOS 4 CUADROS INTERACTIVOS DEL BLOQUE 2
-    // -------------------------------------------------------------------------
-    function renderCategoriesGrid() {
-      const grid = document.getElementById('categoriesGrid');
-      if (!grid) return;
-
-      grid.innerHTML = portfolioState.categories.map(cat => {
-        const count = cat.items.length;
-        // Usar el primer ítem de tipo imagen como portada si existe
-        const firstImgItem = cat.items.find(i => i.type === 'image' || i.thumbSrc);
-        const coverSrc = firstImgItem ? (firstImgItem.thumbSrc || firstImgItem.src) : cat.coverImage;
+      grid.innerHTML = filtered.map(project => {
+        const isExternal = Boolean(project.externalUrl);
+        const linkOpen = isExternal
+          ? `<a href="${project.externalUrl}" target="_blank" rel="noopener noreferrer" class="block group">`
+          : `<div onclick="openLightbox('${project.id}')" class="cursor-pointer group">`;
+        const linkClose = isExternal ? `</a>` : `</div>`;
 
         return `
-          <article onclick="openCategoryModal('${cat.id}')" class="glass-card group rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between relative min-h-[380px] sm:min-h-[420px]">
-            
-            <!-- Imagen de fondo con tratamiento turquesa cinematográfico -->
-            <div class="absolute inset-0 z-0 overflow-hidden">
-              <img src="${coverSrc}" alt="${cat.title}" onerror="this.src='https://placehold.co/800x600/041f24/00f0d6?text=${encodeURIComponent(cat.title)}'" class="w-full h-full object-cover object-center opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700 filter contrast-125" />
-              <div class="absolute inset-0 bg-[#063940]/60 mix-blend-multiply"></div>
-              <div class="absolute inset-0 bg-gradient-to-t from-[#010809] via-[#010809]/75 to-[#010809]/25"></div>
-            </div>
-
-            <!-- Cabecera de la tarjeta -->
-            <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
-              <span class="font-mono text-xs tracking-[0.25em] text-[#5efce8] border border-[#00f0d6]/35 bg-[#010a0c]/65 backdrop-blur-md px-3.5 py-1.5 rounded-full">
-                ${cat.number} / ${count} ${count === 1 ? 'PROYECTO' : 'PROYECTOS'}
-              </span>
-
-              <!-- Botón directo de carga rápida en la tarjeta -->
-              <button type="button" onclick="event.stopPropagation(); openCategoryModal('${cat.id}', true)" class="px-3.5 py-1.5 rounded-full bg-[#010a0c]/75 hover:bg-[#00f0d6] border border-white/20 hover:border-[#00f0d6] text-xs font-semibold text-white hover:text-[#010809] backdrop-blur-md transition flex items-center gap-1.5" title="Subir contenido directamente a ${cat.title}">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                <span>Cargar</span>
-              </button>
-            </div>
-
-            <!-- Contenido inferior de la tarjeta -->
-            <div class="relative z-10 p-7 sm:p-9 pt-12">
-              <p class="text-xs uppercase tracking-[0.2em] text-[#00f0d6] font-medium mb-2">${cat.subtitle}</p>
-              <h3 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white mb-3 group-hover:text-[#5efce8] transition">
-                ${cat.title}
-              </h3>
-              <p class="text-sm text-neutral-300 font-light leading-relaxed line-clamp-2 mb-6 max-w-lg">
-                ${cat.description}
-              </p>
-
-              <div class="flex items-center justify-between pt-4 border-t border-white/10">
-                <span class="pill-cta text-xs py-2 px-4">
-                  <span>VER GALERÍA</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </span>
-
-                <span class="text-[11px] text-neutral-400 uppercase tracking-wider hidden sm:inline">
-                  Clic para explorar o editar
-                </span>
+          <article class="rounded-xl overflow-hidden bg-white/[0.03] border border-white/10 accent-border transition-colors flex flex-col">
+            ${linkOpen}
+              <div class="aspect-[16/10] overflow-hidden bg-black">
+                <img
+                  src="${project.thumbnail}"
+                  alt="${project.title}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
               </div>
-            </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-widest accent-text font-semibold">
+                    ${project.categoryLabel}
+                  </span>
+                  <h3 class="text-lg font-semibold text-white mt-1.5 group-hover:text-[#00f0d6] transition-colors">
+                    ${project.title}
+                  </h3>
+                  <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+                    ${project.description}
+                  </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-white/10 text-xs font-medium text-white group-hover:text-[#00f0d6] transition-colors">
+                  ${project.ctaLabel || 'Ver proyecto →'}
+                </div>
+              </div>
+            ${linkClose}
           </article>
         `;
       }).join('');
     }
 
-    // -------------------------------------------------------------------------
-    // 5. VISOR MODAL DE CATEGORÍA Y GESTOR DE CARGA DE ARCHIVOS / VIDEOS
-    // -------------------------------------------------------------------------
-    function openCategoryModal(categoryId, openUploadImmediately = false) {
-      activeCategoryId = categoryId;
-      const cat = portfolioState.categories.find(c => c.id === categoryId);
-      if (!cat) return;
+    function setupFilters() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const descEl = document.getElementById('categoryDescription');
 
-      document.getElementById('modalCatBadge').innerText = `PILAR ${cat.number} — ${cat.subtitle}`;
-      document.getElementById('modalCatTitle').innerText = cat.title;
-      document.getElementById('uploadCatName').innerText = cat.title;
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
 
-      const drawer = document.getElementById('uploadDrawer');
-      if (openUploadImmediately) {
-        drawer.classList.remove('hidden');
-      } else {
-        drawer.classList.add('hidden');
-      }
-
-      renderModalProjects();
-      const modal = document.getElementById('categoryModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCategoryModal() {
-      const modal = document.getElementById('categoryModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-      activeCategoryId = null;
-      resetUploadForm();
-    }
-
-    function toggleUploadDrawer() {
-      const drawer = document.getElementById('uploadDrawer');
-      drawer.classList.toggle('hidden');
-    }
-
-    function renderModalProjects() {
-      const cat = portfolioState.categories.find(c => c.id === activeCategoryId);
-      const grid = document.getElementById('modalProjectsGrid');
-      if (!cat || !grid) return;
-
-      if (cat.items.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full py-16 text-center border border-dashed border-white/15 rounded-2xl">
-            <p class="text-neutral-400 text-sm mb-4">Aún no hay proyectos en ${cat.title}.</p>
-            <button onclick="toggleUploadDrawer()" class="pill-cta text-xs">+ Cargar Primer Proyecto</button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = cat.items.map((item, idx) => {
-        let mediaPreview = '';
-        if (item.type === 'video') {
-          mediaPreview = `
-            <video src="${item.src}" class="w-full h-52 object-cover bg-black" muted loop onmouseover="this.play()" onmouseout="this.pause()"></video>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#00f0d6] text-[#010809] text-[10px] font-bold uppercase tracking-wider">Video MP4</span>
-          `;
-        } else if (item.type === 'gdrive') {
-          mediaPreview = `
-            <div class="relative w-full h-52 bg-[#041f24] overflow-hidden">
-              <img src="${item.thumbSrc}" alt="${item.title}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
-                <div class="w-11 h-11 rounded-full bg-[#010a0c]/85 border border-[#00f0d6]/60 flex items-center justify-center shadow-[0_0_20px_rgba(0,240,214,0.35)]">
-                  <svg class="w-5 h-5 text-[#00f0d6] ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#00f0d6] text-[#010809] text-[10px] font-bold uppercase tracking-wider">Google Drive</span>
-          `;
-        } else if (item.type === 'embed') {
-          mediaPreview = `
-            <div class="w-full h-52 bg-gradient-to-br from-[#063940] to-[#010809] flex flex-col items-center justify-center p-4 text-center">
-              <svg class="w-10 h-10 text-[#00f0d6] mb-2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span class="text-xs text-neutral-300 font-medium">Video Externo (YouTube / Vimeo)</span>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#00f0d6] text-[#010809] text-[10px] font-bold uppercase tracking-wider">Stream</span>
-          `;
-        } else {
-          mediaPreview = `
-            <img src="${item.src}" alt="${item.title}" onerror="this.src='https://placehold.co/600x400/041f24/00f0d6?text=Proyecto'" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
-          `;
-        }
-
-        return `
-          <div class="group rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#00f0d6]/50 overflow-hidden flex flex-col justify-between transition">
-            <div onclick="openLightbox(${idx})" class="relative cursor-pointer overflow-hidden">
-              ${mediaPreview}
-              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                <span class="px-4 py-1.5 rounded-full bg-black/80 border border-white/30 text-xs font-medium text-white">Ampliar Vista</span>
-              </div>
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-[#00f0d6] font-semibold">${item.client || cat.title}</span>
-                <h4 class="text-base font-bold text-white mt-0.5">${item.title}</h4>
-                <p class="text-xs text-neutral-400 font-light mt-1.5 leading-relaxed">${item.desc || ''}</p>
-              </div>
-
-              <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-3">
-                  <button onclick="openLightbox(${idx})" class="text-xs text-white hover:text-[#00f0d6] font-medium transition">Vista previa</button>
-                  ${(item.originalUrl || (item.src && item.src.startsWith('http'))) ? `
-                    <a href="${item.originalUrl || item.src}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-xs text-[#00f0d6] hover:text-[#5efce8] font-semibold underline underline-offset-4 transition" title="Abrir enlace externo">
-                      <span>Ir al enlace</span>
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
-                  ` : ''}
-                </div>
-                <button onclick="deleteProjectItem('${item.id}')" class="text-xs text-neutral-500 hover:text-[#00f0d6] transition flex items-center gap-1" title="Eliminar elemento">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                  <span>Eliminar</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Manejo de archivo seleccionado o arrastrado
-    function handleFileSelect(event) {
-      const file = event.target.files[0];
-      if (file) processUploadedFile(file);
-    }
-
-    // Comprime imágenes en un canvas para mantener el archivo HTML ultra liviano (< 25 MB para GitHub)
-    function compressImageFile(file, maxWidth = 1280, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const img = new Image();
-          img.onload = function() {
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve(compressedDataUrl);
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function processUploadedFile(file) {
-      const isVideo = file.type.startsWith('video/');
-      pendingUploadFileType = isVideo ? 'video' : 'image';
-      const dropText = document.getElementById('dropZoneText');
-
-      if (isVideo) {
-        if (file.size > 4 * 1024 * 1024) {
-          pendingUploadFileData = URL.createObjectURL(file);
-          dropText.innerText = `Video cargado para vista previa (${(file.size / (1024 * 1024)).toFixed(1)} MB). Para GitHub usa enlace de Google Drive/YouTube.`;
-          showToast('Video pesado: usa enlace de Google Drive o YouTube para que el HTML pese poco');
-          return;
-        }
-        dropText.innerText = `Procesando video: ${file.name}...`;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          pendingUploadFileData = e.target.result;
-          dropText.innerText = `Video listo: ${file.name}`;
-        };
-        reader.readAsDataURL(file);
-      } else {
-        dropText.innerText = `Optimizando imagen: ${file.name}...`;
-        try {
-          pendingUploadFileData = await compressImageFile(file, 1280, 0.78);
-          const approxKb = Math.round((pendingUploadFileData.length * 3) / 4 / 1024);
-          dropText.innerText = `Imagen optimizada lista (${approxKb} KB): ${file.name}`;
-        } catch (err) {
-          showToast('Error al optimizar imagen');
-        }
-      }
-    }
-
-    // Configurar Drag & Drop
-    const dropZone = document.getElementById('dropZone');
-    if (dropZone) {
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.classList.add('border-[#00f0d6]', 'bg-[#063940]/40');
-      });
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('border-[#00f0d6]', 'bg-[#063940]/40');
-      });
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('border-[#00f0d6]', 'bg-[#063940]/40');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          processUploadedFile(e.dataTransfer.files[0]);
-        }
-      });
-    }
-
-    function convertVideoUrlToEmbed(url) {
-      // Google Drive (archivos compartidos: /file/d/ID/... o ?id=ID)
-      const gdriveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
-      if (gdriveMatch) {
-        const fileId = gdriveMatch[1];
-        return {
-          type: 'gdrive',
-          src: `https://drive.google.com/file/d/${fileId}/preview`,
-          thumbSrc: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`
-        };
-      }
-      // YouTube
-      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (ytMatch) {
-        return { type: 'embed', src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1` };
-      }
-      // Vimeo
-      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-      if (vimeoMatch) {
-        return { type: 'embed', src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1` };
-      }
-      // MP4 directo
-      if (url.match(/\.(mp4|webm|ogg)(\?.*)?$/i)) {
-        return { type: 'video', src: url };
-      }
-      return { type: 'image', src: url };
-    }
-
-    function handleAddProject(event) {
-      event.preventDefault();
-      const cat = portfolioState.categories.find(c => c.id === activeCategoryId);
-      if (!cat) return;
-
-      const title = document.getElementById('projTitle').value.trim();
-      const client = document.getElementById('projClient').value.trim();
-      const urlInput = document.getElementById('projUrl').value.trim();
-      const desc = document.getElementById('projDesc').value.trim();
-
-      let finalType = 'image';
-      let finalSrc = '';
-      let finalThumbSrc = '';
-
-      if (pendingUploadFileData) {
-        finalType = pendingUploadFileType;
-        finalSrc = pendingUploadFileData;
-      } else if (urlInput) {
-        const parsed = convertVideoUrlToEmbed(urlInput);
-        finalType = parsed.type;
-        finalSrc = parsed.src;
-        finalThumbSrc = parsed.thumbSrc || '';
-      } else {
-        showToast('Por favor sube un archivo o pega una URL válida');
-        return;
-      }
-
-      cat.items.unshift({
-        id: 'proj_' + Date.now(),
-        type: finalType,
-        title,
-        client: client || cat.title,
-        desc,
-        src: finalSrc,
-        ...(urlInput ? { originalUrl: urlInput } : {}),
-        ...(finalThumbSrc ? { thumbSrc: finalThumbSrc } : {})
-      });
-
-      resetUploadForm();
-      document.getElementById('uploadDrawer').classList.add('hidden');
-      renderModalProjects();
-      renderCategoriesGrid();
-      savePortfolioState(true);
-    }
-
-    function resetUploadForm() {
-      pendingUploadFileData = null;
-      pendingUploadFileType = 'image';
-      const titleInput = document.getElementById('projTitle');
-      const clientInput = document.getElementById('projClient');
-      const urlInput = document.getElementById('projUrl');
-      const descInput = document.getElementById('projDesc');
-      const fileInput = document.getElementById('fileUploadInput');
-      const dropText = document.getElementById('dropZoneText');
-
-      if (titleInput) titleInput.value = '';
-      if (clientInput) clientInput.value = '';
-      if (urlInput) urlInput.value = '';
-      if (descInput) descInput.value = '';
-      if (fileInput) fileInput.value = '';
-      if (dropText) dropText.innerText = 'Arrastra una imagen o video MP4 aquí, o haz clic';
-    }
-
-    function deleteProjectItem(itemId) {
-      const cat = portfolioState.categories.find(c => c.id === activeCategoryId);
-      if (!cat) return;
-      cat.items = cat.items.filter(item => item.id !== itemId);
-      renderModalProjects();
-      renderCategoriesGrid();
-      savePortfolioState(true);
-    }
-
-    // Lightbox de vista completa
-    function openLightbox(itemIndex) {
-      const cat = portfolioState.categories.find(c => c.id === activeCategoryId);
-      if (!cat || !cat.items[itemIndex]) return;
-      const item = cat.items[itemIndex];
-
-      const container = document.getElementById('lightboxMediaContainer');
-      document.getElementById('lightboxClient').innerText = item.client || cat.title;
-      document.getElementById('lightboxTitle').innerText = item.title;
-      const descEl = document.getElementById('lightboxDesc');
-      const externalLink = item.originalUrl || (item.src && item.src.startsWith('http') ? item.src : '');
-      descEl.innerHTML = `
-        <span>${item.desc || ''}</span>
-        ${externalLink ? `<a href="${externalLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 ml-0 sm:ml-3 mt-2 sm:mt-0 px-3.5 py-1 rounded-full bg-[#00f0d6] hover:bg-[#5efce8] text-[#010809] text-xs font-bold transition"><span>Abrir enlace original</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>` : ''}
-      `;
-
-      if (item.type === 'video') {
-        container.innerHTML = `<video src="${item.src}" controls autoplay class="max-h-[70vh] w-auto max-w-full rounded-xl"></video>`;
-      } else if (item.type === 'gdrive' || item.type === 'embed') {
-        container.innerHTML = `<iframe src="${item.src}" class="w-full aspect-video max-h-[70vh]" frameborder="0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
-      } else {
-        container.innerHTML = `<img src="${item.src}" alt="${item.title}" class="max-h-[70vh] w-auto max-w-full object-contain rounded-xl" />`;
-      }
-
-      const lb = document.getElementById('lightboxModal');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-
-    function closeLightbox() {
-      const lb = document.getElementById('lightboxModal');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-      document.getElementById('lightboxMediaContainer').innerHTML = '';
-    }
-
-    // -------------------------------------------------------------------------
-    // 6. ESCENA 3D INTERACTIVA CON THREE.JS (CINTA HELICOIDAL TURQUESA)
-    // -------------------------------------------------------------------------
-    let scene, camera, renderer, ribbonGroup, particlesMesh;
-    let filmMeshes = [];
-    let mouseX = 0, mouseY = 0;
-    let targetMouseX = 0, targetMouseY = 0;
-
-    function createProceduralFilmTexture(index) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 384;
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#010809');
-      grad.addColorStop(0.5, index % 2 === 0 ? '#063940' : '#041f24');
-      grad.addColorStop(1, '#00b8a9');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = 'rgba(0, 240, 214, 0.35)';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
-
-      ctx.fillStyle = 'rgba(0, 240, 214, 0.25)';
-      ctx.beginPath();
-      if (index % 3 === 0) {
-        ctx.arc(canvas.width * 0.65, canvas.height * 0.45, 95, 0, Math.PI * 2);
-      } else if (index % 3 === 1) {
-        ctx.moveTo(80, 320);
-        ctx.lineTo(240, 120);
-        ctx.lineTo(420, 320);
-        ctx.closePath();
-      } else {
-        ctx.fillRect(110, 90, 290, 200);
-      }
-      ctx.fill();
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-      ctx.font = 'bold 20px monospace';
-      ctx.fillText(`FRAME // 0${index + 1}`, 28, 48);
-      ctx.font = '14px sans-serif';
-      ctx.fillStyle = 'rgba(94, 252, 232, 0.8)';
-      ctx.fillText('3S VISUAL HOOK', 28, canvas.height - 28);
-
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.needsUpdate = true;
-      return texture;
-    }
-
-    function applyDuotoneTurquoiseToImage(dataUrl, callback) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 384;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imgData.data;
-        for (let i = 0; i < data.length; i += 4) {
-          const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-          data[i] = Math.min(255, lum * 15);
-          data[i + 1] = Math.min(255, lum * 240);
-          data[i + 2] = Math.min(255, lum * 214);
-        }
-        ctx.putImageData(imgData, 0, 0);
-
-        const texture = new THREE.CanvasTexture(canvas);
-        texture.needsUpdate = true;
-        callback(texture);
-      };
-      img.src = dataUrl;
-    }
-
-    function initThreeHero() {
-      const container = document.getElementById('hero-canvas-container');
-      if (!container || typeof THREE === 'undefined') return;
-
-      scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x010809, 0.045);
-
-      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-      camera.position.set(0, 0.5, 13);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const ambientLight = new THREE.AmbientLight(0x041f24, 1.5);
-      scene.add(ambientLight);
-
-      const pointLight1 = new THREE.PointLight(0x00f0d6, 3.2, 30);
-      pointLight1.position.set(5, 4, 6);
-      scene.add(pointLight1);
-
-      const pointLight2 = new THREE.PointLight(0x00b8a9, 2.5, 25);
-      pointLight2.position.set(-6, -3, 4);
-      scene.add(pointLight2);
-
-      ribbonGroup = new THREE.Group();
-      scene.add(ribbonGroup);
-
-      buildFilmRibbonMeshes();
-
-      const particleCount = 260;
-      const posArray = new Float32Array(particleCount * 3);
-      for (let i = 0; i < particleCount * 3; i++) {
-        posArray[i] = (Math.random() - 0.5) * 26;
-      }
-      const particlesGeo = new THREE.BufferGeometry();
-      particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-      const particlesMat = new THREE.PointsMaterial({
-        size: 0.06,
-        color: 0x00f0d6,
-        transparent: true,
-        opacity: 0.65
-      });
-      particlesMesh = new THREE.Points(particlesGeo, particlesMat);
-      scene.add(particlesMesh);
-
-      window.addEventListener('mousemove', (e) => {
-        targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
-        targetMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-      });
-
-      window.addEventListener('resize', onWindowResize);
-      animateThreeHero();
-    }
-
-    function buildFilmRibbonMeshes() {
-      if (!ribbonGroup) return;
-      while (ribbonGroup.children.length > 0) {
-        ribbonGroup.remove(ribbonGroup.children[0]);
-      }
-      filmMeshes = [];
-
-      const totalFrames = 26;
-      const customImgs = portfolioState.heroFilmImages || [];
-
-      for (let i = 0; i < totalFrames; i++) {
-        const t = i / totalFrames;
-        const angle = t * Math.PI * 3.4;
-        const radius = 3.2 + Math.sin(t * Math.PI) * 1.1;
-        const y = (t - 0.5) * 8.5;
-
-        const geo = new THREE.PlaneGeometry(1.65, 1.15);
-        const mat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          emissive: 0x00b8a9,
-          emissiveIntensity: 0.28,
-          roughness: 0.35,
-          metalness: 0.2,
-          side: THREE.DoubleSide,
-          transparent: true,
-          opacity: 0.92
-        });
-
-        if (customImgs.length > 0) {
-          const imgDataUrl = customImgs[i % customImgs.length];
-          applyDuotoneTurquoiseToImage(imgDataUrl, (tex) => {
-            mat.map = tex;
-            mat.needsUpdate = true;
+          buttons.forEach(b => {
+            b.classList.remove('bg-[#00f0d6]', 'text-[#080a0c]');
+            b.classList.add('bg-white/5', 'text-gray-300');
           });
-        } else {
-          mat.map = createProceduralFilmTexture(i);
-        }
+          btn.classList.remove('bg-white/5', 'text-gray-300');
+          btn.classList.add('bg-[#00f0d6]', 'text-[#080a0c]');
 
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(Math.cos(angle) * radius + 1.8, y, Math.sin(angle) * radius);
-        mesh.lookAt(1.8, y, 0);
-        mesh.rotateY(Math.PI);
-
-        const edges = new THREE.EdgesGeometry(geo);
-        const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x00f0d6, transparent: true, opacity: 0.55 }));
-        mesh.add(line);
-
-        ribbonGroup.add(mesh);
-        filmMeshes.push({ mesh, baseAngle: angle, baseY: y, radius });
-      }
-    }
-
-    function onWindowResize() {
-      const container = document.getElementById('hero-canvas-container');
-      if (!container || !camera || !renderer) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    }
-
-    function animateThreeHero() {
-      requestAnimationFrame(animateThreeHero);
-      const time = performance.now() * 0.0006;
-
-      mouseX += (targetMouseX - mouseX) * 0.05;
-      mouseY += (targetMouseY - mouseY) * 0.05;
-
-      if (ribbonGroup) {
-        ribbonGroup.rotation.y = time * 0.55 + mouseX * 0.45;
-        ribbonGroup.rotation.x = Math.sin(time * 0.5) * 0.12 + mouseY * 0.22;
-        ribbonGroup.rotation.z = -0.18;
-      }
-
-      if (particlesMesh) {
-        particlesMesh.rotation.y = -time * 0.15;
-      }
-
-      if (renderer && scene && camera) {
-        renderer.render(scene, camera);
-      }
-    }
-
-    // Gestión de fotogramas personalizados de la Cinta 3D
-    function openHeroFilmModal() {
-      renderHeroFilmThumbs();
-      const modal = document.getElementById('heroFilmModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeHeroFilmModal() {
-      const modal = document.getElementById('heroFilmModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleHeroFilmUpload(event) {
-      const files = Array.from(event.target.files);
-      if (!files.length) return;
-
-      let loaded = 0;
-      files.forEach(async (file) => {
-        try {
-          const compressed = await compressImageFile(file, 640, 0.72);
-          portfolioState.heroFilmImages.push(compressed);
-        } catch (err) {
-          console.warn('Error comprimiendo fotograma 3D:', err);
-        } finally {
-          loaded++;
-          if (loaded === files.length) {
-            renderHeroFilmThumbs();
-            buildFilmRibbonMeshes();
-            savePortfolioState(true);
+          if (categoriesInfo[activeFilter]) {
+            descEl.textContent = categoriesInfo[activeFilter].desc;
           }
-        }
+          renderProjects();
+        });
       });
     }
 
-    function renderHeroFilmThumbs() {
-      const container = document.getElementById('heroFilmThumbs');
-      if (!container) return;
-      const imgs = portfolioState.heroFilmImages || [];
-      if (imgs.length === 0) {
-        container.innerHTML = `<p class="col-span-full text-xs text-neutral-500 text-center py-4">Usando fotogramas cinematográficos procedurales por defecto.</p>`;
+    function openLightbox(projectId) {
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      if (project.externalUrl) {
+        window.open(project.externalUrl, '_blank', 'noopener,noreferrer');
         return;
       }
-      container.innerHTML = imgs.map((src, idx) => `
-        <div class="relative group rounded-lg overflow-hidden border border-white/15 aspect-square">
-          <img src="${src}" class="w-full h-full object-cover" />
-          <button onclick="removeHeroFilmThumb(${idx})" class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 text-xs text-[#00f0d6] font-bold flex items-center justify-center transition">Quitar</button>
-        </div>
-      `).join('');
-    }
 
-    function removeHeroFilmThumb(idx) {
-      portfolioState.heroFilmImages.splice(idx, 1);
-      renderHeroFilmThumbs();
-      buildFilmRibbonMeshes();
-      savePortfolioState(true);
-    }
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxCategory').textContent = project.categoryLabel;
+      document.getElementById('lightboxTitle').textContent = project.title;
+      document.getElementById('lightboxDesc').textContent = project.description;
 
-    function resetHeroFilmTextures() {
-      portfolioState.heroFilmImages = [];
-      renderHeroFilmThumbs();
-      buildFilmRibbonMeshes();
-      savePortfolioState(true);
-    }
+      const body = document.getElementById('lightboxBody');
+      body.innerHTML = `<img src="${project.mediaUrl || project.thumbnail}" alt="${project.title}" class="max-h-[72vh] w-auto object-contain" />`;
 
-    // -------------------------------------------------------------------------
-    // 7. UTILIDADES DE EXPORTACIÓN, CONTACTO, COPIA Y NOTIFICACIONES
-    // -------------------------------------------------------------------------
-    function showToast(msg) {
-      const toast = document.getElementById('toastNotification');
-      const text = document.getElementById('toastMessage');
-      if (!toast || !text) return;
-      text.innerText = msg;
-      toast.classList.remove('opacity-0', '-translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', '-translate-y-4');
-      }, 3200);
-    }
-
-    function copyEmail() {
-      const emailEl = document.getElementById('contactEmailText');
-      const email = emailEl ? emailEl.innerText.trim() : 'alan.saranco@gmail.com';
-      const tempInput = document.createElement('input');
-      tempInput.value = email;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Correo copiado al portapapeles: ' + email);
-    }
-
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('contactNameInput')?.value.trim() || '';
-      const senderEmail = document.getElementById('contactSenderEmailInput')?.value.trim() || '';
-      const area = document.getElementById('contactAreaInput')?.value || 'Proyecto Creativo';
-      const details = document.getElementById('contactDetailsInput')?.value.trim() || '';
-
-      const targetEmail = 'alan.saranco@gmail.com';
-      const subject = encodeURIComponent(`Propuesta de ${area} — ${name}`);
-      const body = encodeURIComponent(
-        `Nombre / Marca: ${name}\nCorreo de contacto: ${senderEmail}\nÁrea de interés: ${area}\n\nDetalles del proyecto:\n${details}`
-      );
-
-      showToast('Abriendo cliente de correo hacia ' + targetEmail);
-      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-      event.target.reset();
-    }
-
-    function askResetPortfolio() {
-      const modal = document.getElementById('confirmResetModal');
-      if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closeConfirmReset() {
-      const modal = document.getElementById('confirmResetModal');
-      if (!modal) return;
+    function closeLightboxModal() {
+      const modal = document.getElementById('lightboxModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      document.getElementById('lightboxBody').innerHTML = '';
     }
 
-    async function confirmResetPortfolio() {
-      localStorage.removeItem(STORAGE_KEY);
-      try {
-        const db = await openPortfolioDB();
-        const tx = db.transaction(DB_STORE, 'readwrite');
-        tx.objectStore(DB_STORE).delete(STORAGE_KEY);
-      } catch (e) {
-        console.warn(e);
-      }
-      portfolioState = JSON.parse(JSON.stringify(defaultPortfolioData));
-      applyTextsToDOM();
-      renderCategoriesGrid();
-      buildFilmRibbonMeshes();
-      closeConfirmReset();
-      showToast('Portafolio restaurado a sus valores iniciales');
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      setupFilters();
+      renderProjects();
 
-    function exportBackupJSON() {
-      savePortfolioState(false);
-      const blob = new Blob([JSON.stringify(portfolioState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'respaldo-portafolio.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Respaldo .json descargado');
-    }
-
-    function importBackupJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          portfolioState = {
-            ...defaultPortfolioData,
-            ...parsed,
-            texts: { ...defaultPortfolioData.texts, ...(parsed.texts || {}) }
-          };
-          applyTextsToDOM();
-          renderCategoriesGrid();
-          buildFilmRibbonMeshes();
-          await savePortfolioState(true);
-        } catch (err) {
-          showToast('El archivo de respaldo no es válido');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    function exportStandaloneHTML() {
-      savePortfolioState(false);
-      if (isEditMode) toggleEditMode();
-
-      // Clonar el documento para limpiar estilos generados dinámicamente por Tailwind, canvas y datos pesados
-      const clonedDoc = document.documentElement.cloneNode(true);
-
-      // Eliminar etiquetas <style> inyectadas dinámicamente por Tailwind CDN (mantener solo los estilos base con variables --bg-void)
-      clonedDoc.querySelectorAll('head style').forEach(styleEl => {
-        if (!styleEl.textContent.includes('--bg-void')) {
-          styleEl.remove();
-        }
+      document.getElementById('closeLightbox').addEventListener('click', closeLightboxModal);
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLightboxModal();
       });
-
-      // Limpiar elementos renderizados dinámicamente que se reconstruyen al cargar la página
-      const clonedCanvas = clonedDoc.querySelector('#hero-canvas-container');
-      if (clonedCanvas) clonedCanvas.innerHTML = '';
-
-      const clonedGrid = clonedDoc.querySelector('#categoriesGrid');
-      if (clonedGrid) clonedGrid.innerHTML = '';
-
-      const clonedModalGrid = clonedDoc.querySelector('#modalProjectsGrid');
-      if (clonedModalGrid) clonedModalGrid.innerHTML = '';
-
-      // Eliminar la barra flotante de edición CMS y sus modales exclusivos de edición para la versión pública de GitHub
-      const clonedToolbar = clonedDoc.querySelector('#cmsToolbar');
-      if (clonedToolbar) clonedToolbar.remove();
-
-      const clonedHeroFilmModal = clonedDoc.querySelector('#heroFilmModal');
-      if (clonedHeroFilmModal) clonedHeroFilmModal.remove();
-
-      const clonedConfirmModal = clonedDoc.querySelector('#confirmResetModal');
-      if (clonedConfirmModal) clonedConfirmModal.remove();
-
-      // Filtrar cualquier blob URL temporal que no funcione fuera de la sesión actual
-      const exportState = JSON.parse(JSON.stringify(portfolioState));
-      exportState.categories.forEach(cat => {
-        cat.items = cat.items.filter(item => !(item.src && item.src.startsWith('blob:')));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightboxModal();
       });
-
-      const serializedState = JSON.stringify(exportState).replace(/<\/script>/gi, '<\\/script>');
-      let docHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
-      docHtml = docHtml.replace(
-        /let portfolioState = JSON\.parse\(JSON\.stringify\(defaultPortfolioData\)\);/,
-        `let portfolioState = ${serializedState};`
-      );
-
-      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
-      const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`index.html exportado (${sizeMb} MB) — Listo para GitHub`);
-    }
-
-    // -------------------------------------------------------------------------
-    // 8. INICIALIZACIÓN AL CARGAR LA VENTANA
-    // -------------------------------------------------------------------------
-    window.addEventListener('load', () => {
-      loadPortfolioState();
-      initThreeHero();
     });
   </script>
 </body>
